@@ -175,8 +175,8 @@ export default function App() {
               <label
                 {...dragProps}
                 className={cn(
-                  "relative grid cursor-pointer place-items-center gap-3 rounded-lg border border-dashed bg-muted/40 px-6 py-12 text-center transition-colors hover:bg-muted focus-within:ring-[3px] focus-within:ring-ring/50 @2xl:py-24",
-                  dragging && "border-aqua bg-aqua/10",
+                  "relative grid cursor-pointer place-items-center gap-3 rounded-lg bg-muted/40 px-6 py-12 text-center transition-colors hover:bg-muted focus-within:ring-[3px] focus-within:ring-ring/50 @2xl:py-24",
+                  dragging && "bg-aqua/10 ring-2 ring-aqua",
                 )}
               >
                 <input type="file" accept="image/*" capture={touch ? "environment" : undefined} onChange={onFile} className="sr-only" />
