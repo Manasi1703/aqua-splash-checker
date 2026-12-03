@@ -24,10 +24,21 @@ const SAMPLES: Find[] = [
   { id: 3, name: "Faded denim", color: [120, 150, 180], score: 41, at: now - 1e5, sample: true },
 ]
 
+const isRGB = (c: unknown): c is RGB =>
+  Array.isArray(c) && c.length === 3 && c.every(n => typeof n === "number" && n >= 0 && n <= 255)
+
+/** Keep only well-formed entries: older versions of the page stored a different shape under the same key. */
+function isFind(x: unknown): x is Find {
+  if (typeof x !== "object" || x === null) return false
+  const f = x as Record<string, unknown>
+  return typeof f.id === "number" && typeof f.name === "string" && isRGB(f.color) && typeof f.score === "number" &&
+    typeof f.at === "number" && (f.thumb === undefined || (typeof f.thumb === "string" && f.thumb.startsWith("data:image/")))
+}
+
 function loadBoard(): Find[] {
   try {
     const v: unknown = JSON.parse(localStorage.getItem(KEY) ?? "null")
-    return Array.isArray(v) ? (v as Find[]) : SAMPLES
+    return Array.isArray(v) ? v.filter(isFind) : SAMPLES
   } catch { return SAMPLES }
 }
 
@@ -90,7 +101,7 @@ export default function App() {
     setError("")
     const url = URL.createObjectURL(file), im = new Image()
     im.onload = () => { const g = analyse(im); setImg(im); setGrid(g); setVision(false); choose(g, g.best, false); URL.revokeObjectURL(url) }
-    im.onerror = () => setError("Could not read that image. Try a JPEG or PNG.")
+    im.onerror = () => { setError("Could not read that image. Try a JPEG, PNG or WebP."); URL.revokeObjectURL(url) }
     im.src = url
   }
 

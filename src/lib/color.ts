@@ -1,7 +1,7 @@
 export type RGB = readonly [number, number, number]
 type Lab = readonly [number, number, number]
 
-/** Aqua Splash, approximate sRGB. */
+/** Aqua Splash: #85CED1 (confirmed by owner). */
 export const TARGET: RGB = [133, 206, 209]
 export const TARGET_HEX = "#85CED1"
 
